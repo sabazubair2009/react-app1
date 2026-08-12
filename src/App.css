@@ -1,0 +1,456 @@
+/* ==============================
+   MAIN PAGE
+================================= */
+
+.app {
+  min-height: 100vh;
+
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 40px 20px;
+
+  color: #e9eadf;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      color-mix(
+        in srgb,
+        var(--mood-color),
+        transparent 82%
+      ),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(81, 107, 83, 0.18),
+      transparent 35%
+    ),
+    #101712;
+
+  transition: background 0.5s ease;
+}
+
+
+/* ==============================
+   SUBTLE BACKGROUND TEXTURE
+================================= */
+
+.app::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    radial-gradient(
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px
+    );
+
+  background-size: 30px 30px;
+
+  opacity: 0.35;
+
+  pointer-events: none;
+}
+
+
+.background-glow {
+  position: absolute;
+
+  width: 500px;
+  height: 500px;
+
+  border-radius: 50%;
+
+  background: var(--mood-color);
+
+  opacity: 0.05;
+
+  filter: blur(100px);
+
+  transition: background 0.5s ease;
+
+  pointer-events: none;
+}
+
+
+/* ==============================
+   MAIN CONTAINER
+================================= */
+
+.mood-container {
+  width: 100%;
+  max-width: 850px;
+
+  position: relative;
+  z-index: 2;
+}
+
+
+/* ==============================
+   HEADER
+================================= */
+
+.header {
+  display: flex;
+
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 80px;
+}
+
+.logo {
+  font-size: 13px;
+
+  font-weight: 800;
+
+  letter-spacing: 3px;
+
+  color: #dfe5d6;
+}
+
+.small-label {
+  font-size: 8px;
+
+  letter-spacing: 2px;
+
+  color: #687368;
+}
+
+
+/* ==============================
+   INTRODUCTION
+================================= */
+
+.intro {
+  text-align: center;
+
+  max-width: 600px;
+
+  margin: 0 auto 45px;
+}
+
+.eyebrow {
+  margin-bottom: 12px;
+
+  color: #718374;
+
+  font-size: 9px;
+
+  letter-spacing: 2px;
+
+  font-weight: 700;
+}
+
+.intro h1 {
+  font-size: clamp(42px, 7vw, 72px);
+
+  line-height: 1;
+
+  letter-spacing: -4px;
+
+  font-weight: 600;
+
+  color: #eef0e8;
+}
+
+.intro h1 span {
+  display: block;
+
+  color: var(--mood-color);
+
+  transition: color 0.5s ease;
+}
+
+.description {
+  margin-top: 20px;
+
+  color: #798278;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+
+/* ==============================
+   MOOD BUTTONS
+================================= */
+
+.mood-buttons {
+  display: flex;
+
+  justify-content: center;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-bottom: 30px;
+}
+
+.mood-button {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 10px 16px;
+
+  border: 1px solid rgba(255, 255, 255, 0.07);
+
+  border-radius: 50px;
+
+  background: rgba(255, 255, 255, 0.035);
+
+  color: #858d85;
+
+  cursor: pointer;
+
+  transition: all 0.25s ease;
+}
+
+.mood-button:hover {
+  transform: translateY(-2px);
+
+  color: #e8ebe3;
+
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.mood-button.selected {
+  color: #f0f2eb;
+
+  border-color: var(--mood-color);
+
+  background: color-mix(
+    in srgb,
+    var(--mood-color),
+    transparent 88%
+  );
+
+  box-shadow:
+    0 0 25px
+    color-mix(
+      in srgb,
+      var(--mood-color),
+      transparent 85%
+    );
+}
+
+.mood-emoji {
+  font-size: 16px;
+}
+
+
+/* ==============================
+   MOOD CARD
+================================= */
+
+.mood-card {
+  max-width: 600px;
+
+  margin: 0 auto;
+
+  padding: 35px;
+
+  text-align: center;
+
+  border-radius: 24px;
+
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.07),
+      rgba(255, 255, 255, 0.025)
+    );
+
+  backdrop-filter: blur(20px);
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.25);
+
+  animation: cardAppear 0.4s ease;
+}
+
+
+/* ==============================
+   CARD ANIMATION
+================================= */
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+  }
+}
+
+
+/* ==============================
+   CARD TOP
+================================= */
+
+.card-top {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 20px;
+}
+
+.card-label {
+  color: #687268;
+
+  font-size: 8px;
+
+  letter-spacing: 1.8px;
+
+  font-weight: 700;
+}
+
+.mood-dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: var(--mood-color);
+
+  box-shadow:
+    0 0 12px var(--mood-color);
+
+  transition: background 0.5s ease;
+}
+
+
+/* ==============================
+   CARD CONTENT
+================================= */
+
+.big-emoji {
+  font-size: 52px;
+
+  margin: 5px 0 10px;
+}
+
+.mood-card h2 {
+  font-size: 28px;
+
+  font-weight: 500;
+
+  color: #edf0e8;
+}
+
+.mood-card p {
+  max-width: 400px;
+
+  margin: 12px auto 0;
+
+  color: #929a91;
+
+  font-size: 13px;
+
+  line-height: 1.7;
+}
+
+.card-line {
+  width: 35px;
+
+  height: 1px;
+
+  margin: 25px auto 12px;
+
+  background: var(--mood-color);
+
+  transition: background 0.5s ease;
+}
+
+.card-note {
+  color: #656e65;
+
+  font-size: 9px;
+
+  letter-spacing: 0.5px;
+}
+
+
+/* ==============================
+   FOOTER
+================================= */
+
+.footer-text {
+  margin-top: 25px;
+
+  text-align: center;
+
+  color: #596259;
+
+  font-size: 9px;
+
+  letter-spacing: 0.5px;
+}
+
+
+/* ==============================
+   MOBILE
+================================= */
+
+@media (max-width: 600px) {
+  .app {
+    padding: 25px 15px;
+  }
+
+  .header {
+    margin-bottom: 60px;
+  }
+
+  .small-label {
+    display: none;
+  }
+
+  .intro h1 {
+    letter-spacing: -2px;
+  }
+
+  .description {
+    font-size: 12px;
+  }
+
+  .mood-buttons {
+    gap: 7px;
+  }
+
+  .mood-button {
+    padding: 9px 12px;
+
+    font-size: 11px;
+  }
+
+  .mood-card {
+    padding: 25px 18px;
+  }
+
+  .big-emoji {
+    font-size: 45px;
+  }
+}
